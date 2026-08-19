@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2MAN — Event Application</title>
+<meta name="description" content="Apply to participate in the 2MAN event.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="overlay"></div>
+  <div class="hero-content">
+    <p class="eyebrow">LOOKING FOR PARTICIPANTS TO JOIN US. <span>YOU + A FRIEND.</span></p>
+    <div class="brand"><b>2</b><strong>MAN</strong></div>
+    <h1>EVENT APPLICATION</h1>
+    <p class="tagline">TWO OF US. TWO OF YOU. <span>UNFORGETTABLE</span> MEMORIES.</p>
+    <a class="cta" href="#apply">APPLY TO JOIN THE EVENT</a>
+  </div>
+</header>
+
+<main>
+<section class="intro">
+  <h2>Think you &amp; your friend<br><span>can handle the challenge?</span></h2>
+  <div class="features">
+    <div><span>♡</span><b>GOOD VIBES</b><small>BRING YOUR ENERGY</small></div>
+    <div><span>◌</span><b>TEAMWORK</b><small>NO GAMES, JUST FUN</small></div>
+    <div><span>♧</span><b>DOUBLE THE FUN</b><small>BRING A FRIEND</small></div>
+    <div><span>▦</span><b>EVENT DAY</b><small>MAKE MEMORIES</small></div>
+  </div>
+</section>
+
+<section id="apply" class="application">
+<div class="card">
+  <p class="ready">♥ READY TO APPLY? ♥</p>
+  <p class="sub">Fill out the application with you &amp; your friend.<br>Selected participants will be contacted with event details.</p>
+
+  <!--
+    This form works without a backend: the user's email app opens with the
+    completed application. To receive submissions automatically on a website,
+    connect the form to a service such as Formspree, Basin, or your own backend.
+  -->
+  <form id="applicationForm">
+    <div class="grid">
+      <label>Your name<input name="name" required autocomplete="name"></label>
+      <label>Your friend's name<input name="friend" required></label>
+      <label>Your age<input name="age" type="number" min="13" max="120" required></label>
+      <label>Your friend's age<input name="friendAge" type="number" min="13" max="120" required></label>
+      <label>Email<input name="email" type="email" required autocomplete="email"></label>
+      <label>City / area<input name="location" required></label>
+    </div>
+
+    <label>Tell us about you &amp; your friend
+      <textarea name="about" rows="5" maxlength="1000" placeholder="Tell us about your interests, personalities, or why you'd be a good fit for the event." required></textarea>
+    </label>
+
+    <label>What sounds most fun?
+      <select name="activity" required>
+        <option value="">Choose one</option>
+        <option>Games / competition</option>
+        <option>Food / hangout</option>
+        <option>Outdoor activity</option>
+        <option>Creative activity</option>
+        <option>Something spontaneous</option>
+        <option>Other</option>
+      </select>
+    </label>
+
+    <label class="check">
+      <input type="checkbox" name="permission" required>
+      <span>I agree to be contacted about this event application.</span>
+    </label>
+
+    <button type="submit">SUBMIT APPLICATION ♥</button>
+    <p id="status" class="status" aria-live="polite"></p>
+  </form>
+  <p class="fineprint">Please don't submit passwords, financial information, or other sensitive personal information.</p>
+</div>
+</section>
+</main>
+
+<footer>2MAN • EVENT APPLICATION • QUALITY OVER QUANTITY</footer>
+
+<script>
+const form = document.getElementById("applicationForm");
+const status = document.getElementById("status");
+
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  const data = Object.fromEntries(new FormData(form).entries());
+
+  // Creates an email draft containing the application.
+  // Change this address to the organizer's email.
+  const organizerEmail = "YOUR_EMAIL@example.com";
+  const subject = encodeURIComponent("New 2MAN Event Application");
+  const body = encodeURIComponent(
+`New event application
+
+Name: ${data.name}
+Friend: ${data.friend}
+Age: ${data.age}
+Friend's age: ${data.friendAge}
+Email: ${data.email}
+City / area: ${data.location}
+
+About:
+${data.about}
+
+Preferred activity: ${data.activity}`
+  );
+
+  window.location.href = `mailto:${organizerEmail}?subject=${subject}&body=${body}`;
+
+  status.textContent = "Your email app should now open with the completed application. Press Send to submit it.";
+  status.className = "status success";
+});
+</script>
+</body>
+</html>
